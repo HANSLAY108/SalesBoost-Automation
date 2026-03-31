@@ -1,8 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Sidebar from "@/components/dashboard/Sidebar";
-import TopBar from "@/components/dashboard/TopBar";
 import { 
   Zap, Mail, Clock, MessageSquare, 
   Plus, Save, Play, Search, 
@@ -167,13 +165,7 @@ export default function AutomationPage() {
   if (!user) return null;
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] flex">
-      <Sidebar />
-      
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-        <TopBar />
-        
-        <main className="flex-1 flex flex-col lg:flex-row overflow-hidden">
+        <div className="flex-1 flex flex-col lg:flex-row min-h-[calc(100vh-80px)]">
           {/* Flow Builder Canvas */}
           <div className="flex-1 overflow-y-auto p-8 lg:p-12 relative bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:24px_24px]">
              {/* Canvas Header */}
@@ -310,8 +302,6 @@ export default function AutomationPage() {
                 </p>
              </div>
           </aside>
-        </main>
-      </div>
-    </div>
+        </div>
   );
 }

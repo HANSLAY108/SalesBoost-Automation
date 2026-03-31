@@ -3,8 +3,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
-import Sidebar from "@/components/dashboard/Sidebar";
-import TopBar from "@/components/dashboard/TopBar";
 import StatsCard from "@/components/dashboard/StatsCard";
 import ActivityFeed from "@/components/dashboard/ActivityFeed";
 import { 
@@ -132,13 +130,7 @@ export default function DashboardPage() {
   if (!user) return null;
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] flex">
-      <Sidebar />
-      
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-        <TopBar />
-        
-        <main className="flex-1 overflow-y-auto p-8 lg:p-12">
+    <div className="p-8 lg:p-12">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
             <div>
               <h1 className="text-3xl font-black text-slate-900 tracking-tight mb-2">Dashboard</h1>
@@ -285,8 +277,6 @@ export default function DashboardPage() {
                 <Link href="#" className="hover:text-primary">Help Center</Link>
              </div>
           </div>
-        </main>
-      </div>
     </div>
   );
 }

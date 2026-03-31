@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
-import Sidebar from "@/components/dashboard/Sidebar";
-import TopBar from "@/components/dashboard/TopBar";
 import LeadTable from "@/components/dashboard/LeadTable";
 import AddLeadModal from "@/components/dashboard/AddLeadModal";
 import { 
@@ -56,14 +54,9 @@ export default function LeadsPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] flex">
-      <Sidebar />
-      
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-        <TopBar />
-        
-        <main className="flex-1 overflow-y-auto p-8 lg:p-12">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
+    <>
+      <div className="p-8 lg:p-12">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
             <div>
               <h1 className="text-3xl font-black text-slate-900 tracking-tight mb-2">Leads Management</h1>
               <p className="text-slate-500 font-medium tracking-tight">Track, manage, and convert your potential customers effectively.</p>
@@ -137,7 +130,6 @@ export default function LeadsPage() {
                 <button className="hover:text-primary transition-colors">Help Center</button>
              </div>
           </div>
-        </main>
       </div>
 
       <AddLeadModal 
@@ -145,6 +137,6 @@ export default function LeadsPage() {
         onClose={() => setIsModalOpen(false)} 
         onSuccess={() => user && fetchLeads(user.id)} 
       />
-    </div>
+    </>
   );
 }

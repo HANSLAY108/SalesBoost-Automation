@@ -43,7 +43,7 @@ export default function LeadTable({ leads, loading }: LeadTableProps) {
   return (
     <div className="bg-white rounded-[2.5rem] border border-gray-100 shadow-xl shadow-slate-200/20 overflow-hidden">
       <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse">
+        <table className="w-full min-w-[800px] text-left border-collapse">
           <thead>
             <tr className="border-b border-gray-50">
               <th className="px-8 py-6 text-[11px] font-black text-slate-400 uppercase tracking-widest">Lead Name</th>

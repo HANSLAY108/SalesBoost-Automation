@@ -25,7 +25,7 @@ export default function StatsCard({ label, value, trend, isUp, icon: Icon, color
 
       <div>
         <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">{label}</p>
-        <h3 className="text-3xl font-black text-slate-900 tracking-tight mb-4">{value}</h3>
+        <h3 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight mb-4">{value}</h3>
         
         <div className="flex items-center gap-2">
           <div className={`flex items-center gap-1 text-[11px] font-black ${isUp ? "text-green-500" : "text-red-500"}`}>

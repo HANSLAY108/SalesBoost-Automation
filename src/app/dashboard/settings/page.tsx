@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
-import Sidebar from "@/components/dashboard/Sidebar";
-import TopBar from "@/components/dashboard/TopBar";
 import { 
   User, Mail, Shield, Bell, 
   Globe, CreditCard, Key, 
@@ -33,23 +31,14 @@ export default function SettingsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#f8fafc] flex">
-        <Sidebar />
-        <div className="flex-1 flex items-center justify-center">
-           <Loader2 className="w-10 h-10 text-primary animate-spin" />
-        </div>
+      <div className="h-full flex items-center justify-center min-h-[50vh]">
+         <Loader2 className="w-10 h-10 text-primary animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] flex">
-      <Sidebar />
-      
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-        <TopBar />
-        
-        <main className="flex-1 overflow-y-auto p-8 lg:p-12">
+    <div className="p-8 lg:p-12">
           {/* Header */}
           <div className="flex justify-between items-center mb-12">
             <div>
@@ -181,8 +170,6 @@ export default function SettingsPage() {
                 <Link href="#" className="hover:text-primary">Help Center</Link>
              </div>
           </div>
-        </main>
-      </div>
     </div>
   );
 }

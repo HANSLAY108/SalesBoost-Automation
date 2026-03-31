@@ -1,8 +1,6 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import Sidebar from "@/components/dashboard/Sidebar";
-import TopBar from "@/components/dashboard/TopBar";
 import { 
   Sparkles, Send, BrainCircuit, 
   Target, Zap, TrendingUp, 
@@ -69,13 +67,7 @@ export default function AdvisorPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] flex">
-      <Sidebar />
-      
-      <div className="flex-1 flex flex-col h-screen overflow-hidden">
-        <TopBar />
-        
-        <main className="flex-1 flex flex-col p-6 lg:p-10 overflow-hidden">
+    <div className="flex-1 flex flex-col h-full min-h-[calc(100vh-80px)] p-6 lg:p-10 overflow-hidden">
           {/* Header */}
           <div className="flex items-center justify-between mb-8 shrink-0">
              <div>
@@ -183,8 +175,6 @@ export default function AdvisorPage() {
                 </div>
              </div>
           </div>
-        </main>
-      </div>
     </div>
   );
 }
